@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================
-    // GET HTML ELEMENTS
+    // ELEMENTS
     // =====================================
 
     const intro = document.getElementById("intro");
@@ -13,33 +13,55 @@ document.addEventListener("DOMContentLoaded", () => {
     const soundBtn = document.getElementById("soundBtn");
     const skipBtn = document.getElementById("skipBtn");
 
-    const openBtn = document.getElementById("openBtn");
-    const continueBtn = document.getElementById("continueBtn");
-
-    const yesBtn = document.getElementById("yesBtn");
-    const noBtn = document.getElementById("noBtn");
-
     const hearts = document.getElementById("hearts");
 
-
-    // =====================================
-    // SCREEN ELEMENTS
-    // =====================================
-
+    // All website pages
     const screens = [
         "welcomeScreen",
         "confessionScreen",
+        "hintScreen",
         "proposalScreen",
         "yesScreen",
         "noScreen"
     ];
 
+    let websiteStarted = false;
+    let heartInterval = null;
+
+
+    // =====================================
+    // PAGE NAVIGATION
+    // =====================================
+
+    function showScreen(screenId) {
+
+        screens.forEach((id) => {
+
+            const screen = document.getElementById(id);
+
+            if (screen) {
+                screen.classList.remove("active");
+            }
+
+        });
+
+        const targetScreen = document.getElementById(screenId);
+
+        if (targetScreen) {
+            targetScreen.classList.add("active");
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
 
     // =====================================
     // START WEBSITE AFTER INTRO
     // =====================================
-
-    let websiteStarted = false;
 
     function startWebsite() {
 
@@ -61,24 +83,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // INTRO VIDEO ENDED
+    // INTRO VIDEO EVENTS
     // =====================================
 
+    // When intro video finishes
     introVideo.addEventListener("ended", () => {
-
         startWebsite();
-
     });
 
 
-    // =====================================
-    // SKIP INTRO BUTTON
-    // =====================================
-
+    // Skip intro button
     skipBtn.addEventListener("click", () => {
-
         startWebsite();
-
     });
 
 
@@ -86,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // SOUND ON / OFF
     // =====================================
 
-    soundBtn.addEventListener("click", async () => {
+    soundBtn.addEventListener("click", () => {
 
         introVideo.muted = !introVideo.muted;
 
@@ -100,17 +116,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        if (introVideo.paused && !websiteStarted) {
+        if (!introVideo.paused) {
 
-            try {
-
-                await introVideo.play();
-
-            } catch (error) {
-
-                console.error("Intro playback error:", error);
-
-            }
+            introVideo.play().catch((error) => {
+                console.log("Video playback issue:", error);
+            });
 
         }
 
@@ -118,99 +128,96 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // SHOW SELECTED SCREEN
+    // INTRO VIDEO FALLBACK
     // =====================================
 
-    function showScreen(screenId) {
+    introVideo.addEventListener("error", () => {
 
-        screens.forEach(id => {
+        console.warn(
+            "Intro video could not load. Use Skip to continue."
+        );
 
-            const screen = document.getElementById(id);
-
-            if (screen) {
-
-                screen.classList.remove("active");
-
-            }
-
-        });
-
-        const target = document.getElementById(screenId);
-
-        if (target) {
-
-            target.classList.add("active");
-
-        }
-
-    }
+    });
 
 
     // =====================================
-    // WELCOME -> CONFESSION
+    // PAGE 1 → PAGE 2
+    // WELCOME → CONFESSION
     // =====================================
 
-    openBtn.addEventListener("click", () => {
+    document.getElementById("openBtn").addEventListener("click", () => {
 
         showScreen("confessionScreen");
 
-        heartBurst();
+    });
+
+
+    // =====================================
+    // PAGE 2 → PAGE 3
+    // CONFESSION → PUNJABI HINT
+    // =====================================
+
+    document.getElementById("continueBtn").addEventListener("click", () => {
+
+        showScreen("hintScreen");
 
     });
 
 
     // =====================================
-    // CONFESSION -> PROPOSAL
+    // PAGE 3 → PAGE 4
+    // PUNJABI HINT → FINAL PROPOSAL
     // =====================================
 
-    continueBtn.addEventListener("click", () => {
+    document.getElementById("hintContinueBtn").addEventListener("click", () => {
 
         showScreen("proposalScreen");
 
-        heartBurst();
-
     });
 
 
     // =====================================
-    // YES BUTTON
+    // PAGE 4 → YES
     // =====================================
 
-    yesBtn.addEventListener("click", () => {
+    document.getElementById("yesBtn").addEventListener("click", () => {
 
         showScreen("yesScreen");
 
         heartBurst();
 
-        setTimeout(heartBurst, 500);
-
     });
 
 
     // =====================================
-    // NO BUTTON
+    // PAGE 4 → NO
     // =====================================
 
-    noBtn.addEventListener("click", () => {
+    document.getElementById("noBtn").addEventListener("click", () => {
 
         showScreen("noScreen");
 
-        heartBurst();
-
     });
 
 
     // =====================================
-    // CREATE FLOATING HEART
+    // CREATE FLOATING HEARTS
     // =====================================
 
     function createHeart() {
 
-        const heart = document.createElement("div");
+        const heart = document.createElement("span");
 
         heart.className = "heart";
 
-        const heartTypes = ["❤️", "💕", "💗", "💖", "💘"];
+        const heartTypes = [
+            "❤️",
+            "💗",
+            "💕",
+            "💖",
+            "💘",
+            "💓"
+        ];
 
         heart.textContent =
             heartTypes[Math.floor(Math.random() * heartTypes.length)];
@@ -218,7 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
         heart.style.left = Math.random() * 100 + "%";
 
         heart.style.fontSize =
-            (15 + Math.random() * 20) + "px";
+            (15 + Math.random() * 25) + "px";
 
         heart.style.animationDuration =
             (4 + Math.random() * 4) + "s";
@@ -235,10 +242,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // CONTINUOUS HEART ANIMATION
+    // START HEART ANIMATION
     // =====================================
-
-    let heartInterval = null;
 
     function startHeartAnimation() {
 
@@ -254,24 +259,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // HEART BURST EFFECT
+    // HEART BURST ON YES
     // =====================================
 
     function heartBurst() {
 
-        for (let i = 0; i < 18; i++) {
+        for (let i = 0; i < 25; i++) {
 
             setTimeout(() => {
 
                 createHeart();
 
-            }, i * 80);
+            }, i * 100);
 
         }
 
     }
 
 
-    console.log("Proposal website loaded successfully ❤️");
+    // =====================================
+    // INITIAL STATE
+    // =====================================
+
+    screens.forEach((id) => {
+
+        const screen = document.getElementById(id);
+
+        if (screen) {
+            screen.classList.remove("active");
+        }
+
+    });
+
+    document.getElementById("welcomeScreen").classList.add("active");
+
+
+    // =====================================
+    // DEBUG MESSAGE
+    // =====================================
+
+    console.log("❤️ Proposal Website Loaded Successfully!");
+
+    console.log("Pages: 6");
+    console.log("Intro Video: Ready");
+    console.log("Punjabi Hint Page: Ready");
+    console.log("Floating Hearts: Ready");
 
 });
