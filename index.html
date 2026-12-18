@@ -1,57 +1,40 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Something Special ❤️</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <!-- INTRO VIDEO -->
-
     <section id="intro">
-
-        <video
-            id="introVideo"
-            autoplay
-            muted
-            playsinline
-            preload="auto"
-        >
+        <video id="introVideo" autoplay muted playsinline preload="auto">
             <source src="assets/intro.mp4" type="video/mp4">
             Your browser does not support video.
         </video>
 
         <div class="intro-controls">
-
-            <button id="soundBtn" type="button">
-                🔇 Sound On
-            </button>
-
-            <button id="skipBtn" type="button">
-                Skip ⏭
-            </button>
-
+            <button id="soundBtn" type="button">🔇 Sound On</button>
+            <button id="skipBtn" type="button">Skip ⏭</button>
         </div>
-
     </section>
 
 
     <!-- MAIN WEBSITE -->
-
     <main id="mainWebsite">
 
+        <!-- WATERMARK -->
+        <div class="watermark">
+            Made with ❤️ by Raj
+        </div>
 
-        <!-- WELCOME SCREEN -->
 
+        <!-- PAGE 1: WELCOME -->
         <section id="welcomeScreen" class="screen active">
-
             <div class="content">
 
                 <h1>Hey, Beautiful! ❤️</h1>
@@ -65,14 +48,11 @@
                 </button>
 
             </div>
-
         </section>
 
 
-        <!-- CONFESSION SCREEN -->
-
+        <!-- PAGE 2: CONFESSION -->
         <section id="confessionScreen" class="screen">
-
             <div class="content">
 
                 <h1>Can I Tell You Something? 💗</h1>
@@ -93,22 +73,57 @@
                 </button>
 
             </div>
-
         </section>
 
 
-        <!-- PROPOSAL SCREEN -->
+        <!-- PAGE 3: PUNJABI HINT -->
+        <section id="hintScreen" class="screen">
+            <div class="content">
 
+                <h1>A Little Thing I Wanted to Ask You… ❤️</h1>
+
+                <p>
+                    Tusi bahut beautiful ho, sirf dikhne vich hi nahi,
+                    dil ton vi. ❤️
+                </p>
+
+                <p>
+                    Tuhadi smile te tuhadi simplicity vich kujh taan
+                    special hai, jo mainu tuhade wal khichda hai.
+                </p>
+
+                <p>
+                    Ik chhoti jehi gall puchhni si…
+                </p>
+
+                <p>
+                    Ki tuhade dil vich mere layi thodi jehi
+                    jagah mil sakdi hai? 🥺
+                </p>
+
+                <p>
+                    Promise, koi shaitaani nahi karanga…
+                    Bas tuhanu smile karan di wajah banan di
+                    koshish karanga. 😇❤️
+                </p>
+
+                <button id="hintContinueBtn" type="button">
+                    Ik Gall Puchhan? ❤️
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- PAGE 4: FINAL PROPOSAL -->
         <section id="proposalScreen" class="screen">
-
             <div class="content">
 
                 <h1>Will You Be Mine? ❤️</h1>
 
                 <p>
                     I don't promise to be perfect,
-                    but I promise to be genuine
-                    and always respect you.
+                    but I promise to be genuine and always respect you.
                 </p>
 
                 <div class="proposal-buttons">
@@ -124,38 +139,30 @@
                 </div>
 
             </div>
-
         </section>
 
 
-        <!-- YES SCREEN -->
-
+        <!-- PAGE 5: YES -->
         <section id="yesScreen" class="screen">
-
             <div class="content">
 
                 <h1>You Made Me So Happy! ❤️</h1>
 
                 <p>
-                    Thank you for making this moment
-                    so special.
+                    Thank you for making this moment so special.
                 </p>
 
                 <p>
-                    You have no idea how much this means
-                    to me. I hope this is the beginning
-                    of something beautiful. 🌹
+                    You have no idea how much this means to me.
+                    I hope this is the beginning of something beautiful. 🌹
                 </p>
 
             </div>
-
         </section>
 
 
-        <!-- NO SCREEN -->
-
+        <!-- PAGE 6: NO -->
         <section id="noScreen" class="screen">
-
             <div class="content">
 
                 <h1>It's Okay ❤️</h1>
@@ -171,30 +178,22 @@
                 </p>
 
                 <p>
-                    Please is NO wale page ka screenshot
-                    lekar mujhe send kar dena. 🥺❤️
+                    Please is NO wale page ka screenshot lekar
+                    mujhe send kar dena. 🥺❤️
                 </p>
 
             </div>
-
         </section>
-
 
     </main>
 
 
     <!-- FLOATING HEARTS -->
-
     <div id="hearts"></div>
 
 
     <!-- JAVASCRIPT -->
-
     <script src="script.js"></script>
-    <div class="watermark">
-    Made with ❤️ by Raj
-</div>
 
 </body>
-
 </html>
